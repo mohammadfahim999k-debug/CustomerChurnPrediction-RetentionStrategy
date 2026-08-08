@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Churn Risk Console</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#0B1220; --panel:#111A2E; --panel-border:#1E2A45;
+    --text:#E7ECF7; --sub:#8F9BB8;
+    --crit:#F0435A; --high:#F5A623; --med:#F7D154; --low:#34D399;
+    --accent:#5B8DEF; --mono:'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:radial-gradient(1200px 600px at 10% -10%, #16213F 0%, var(--bg) 60%);
+    color:var(--text); font-family:'Inter','Segoe UI',system-ui,sans-serif; padding:32px 40px 60px;
+  }
+  header{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:28px; flex-wrap:wrap; gap:12px;}
+  .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--accent); text-transform:uppercase;}
+  h1{margin:6px 0 4px; font-size:26px; font-weight:650; letter-spacing:-.01em;}
+  .sub{color:var(--sub); font-size:13.5px;}
+  .as-of{font-family:var(--mono); font-size:11.5px; color:var(--sub); text-align:right;}
+
+  .kpi-row{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:22px;}
+  .kpi{
+    background:var(--panel); border:1px solid var(--panel-border); border-radius:14px; padding:18px 20px;
+    position:relative; overflow:hidden;
+  }
+  .kpi::before{content:""; position:absolute; top:0; left:0; width:3px; height:100%; background:var(--accent);}
+  .kpi.risk::before{background:var(--crit);}
+  .kpi-label{font-size:11.5px; color:var(--sub); text-transform:uppercase; letter-spacing:.08em; font-family:var(--mono);}
+  .kpi-value{font-size:32px; font-weight:700; margin-top:6px; font-variant-numeric:tabular-nums;}
+  .kpi-note{font-size:12px; color:var(--sub); margin-top:4px;}
+
+  .grid{display:grid; grid-template-columns:1.15fr 1fr; gap:16px; margin-bottom:16px;}
+  .grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:16px;}
+  .panel{background:var(--panel); border:1px solid var(--panel-border); border-radius:14px; padding:18px 20px;}
+  .panel h2{font-size:14px; margin:0 0 2px; font-weight:600;}
+  .panel .desc{font-size:12px; color:var(--sub); margin-bottom:14px;}
+  canvas{max-height:230px;}
+
+  table{width:100%; border-collapse:collapse; font-size:12.5px;}
+  th{text-align:left; color:var(--sub); font-weight:500; font-family:var(--mono); font-size:10.5px;
+     text-transform:uppercase; letter-spacing:.05em; padding:6px 8px; border-bottom:1px solid var(--panel-border);}
+  td{padding:7px 8px; border-bottom:1px solid #17203A; font-variant-numeric:tabular-nums;}
+  tr:hover td{background:#141F38;}
+  .tag{display:inline-block; padding:2px 8px; border-radius:20px; font-size:10.5px; font-family:var(--mono); font-weight:600;}
+  .tag.Critical{background:rgba(240,67,90,.15); color:var(--crit);}
+  .tag.High{background:rgba(245,166,35,.15); color:var(--high);}
+  .reasons{color:var(--sub); font-size:11.5px;}
+  .prob-bar{display:inline-block; width:60px; height:6px; background:#1E2A45; border-radius:3px; margin-left:6px; vertical-align:middle; overflow:hidden;}
+  .prob-fill{height:100%; background:var(--crit);}
+
+  footer{margin-top:20px; color:var(--sub); font-size:11.5px; font-family:var(--mono);}
+  @media (max-width:980px){.kpi-row{grid-template-columns:1fr 1fr;} .grid,.grid3{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="eyebrow">Retention Ops · Customer Churn Console</div>
+    <h1>Churn Risk Dashboard</h1>
+    <div class="sub">Scored by Logistic Regression (ROC-AUC 0.791) · risk tiers by probability quantile</div>
+  </div>
+  <div class="as-of">DATA AS OF<br>customer_360_clean.csv · n = 6,000</div>
+</header>
+
+<div class="kpi-row">
+  <div class="kpi">
+    <div class="kpi-label">Total Customers</div>
+    <div class="kpi-value" id="kpi-total">—</div>
+    <div class="kpi-note">Active accounts scored</div>
+  </div>
+  <div class="kpi risk">
+    <div class="kpi-label">Churn Rate</div>
+    <div class="kpi-value" id="kpi-churn">—</div>
+    <div class="kpi-note">Historical, all customers</div>
+  </div>
+  <div class="kpi risk">
+    <div class="kpi-label">High-Risk Customers</div>
+    <div class="kpi-value" id="kpi-highrisk">—</div>
+    <div class="kpi-note">Critical + High tier</div>
+  </div>
+  <div class="kpi risk">
+    <div class="kpi-label">Monthly Revenue at Risk</div>
+    <div class="kpi-value" id="kpi-revenue">—</div>
+    <div class="kpi-note">MRR held by Critical + High accounts</div>
+  </div>
+</div>
+
+<div class="grid3">
+  <div class="panel">
+    <h2>Churn by Contract</h2>
+    <div class="desc">Month-to-month vs. term contracts</div>
+    <canvas id="chartContract"></canvas>
+  </div>
+  <div class="panel">
+    <h2>Churn by Tenure</h2>
+    <div class="desc">Risk is highest in the first 6 months</div>
+    <canvas id="chartTenure"></canvas>
+  </div>
+  <div class="panel">
+    <h2>Churn by Monthly Charges</h2>
+    <div class="desc">Higher bills correlate with higher churn</div>
+    <canvas id="chartCharges"></canvas>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="panel">
+    <h2>Top 10 Highest-Risk Customers</h2>
+    <div class="desc">Prioritized outreach list — probability, tier, and the model's stated reasons</div>
+    <table>
+      <thead><tr><th>Customer</th><th>Prob.</th><th>Tier</th><th>Contract</th><th>Tenure</th><th>Top Risk Factors</th></tr></thead>
+      <tbody id="topTable"></tbody>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Risk Tier Distribution</h2>
+    <div class="desc">Quantile-based: top 10% Critical, next 20% High</div>
+    <canvas id="chartRisk"></canvas>
+  </div>
+</div>
+
+<footer>Generated from scripts/business_questions.py + reports/customer_risk_scores.csv · Source: churn-prediction-project</footer>
+
+<script>
+const DATA = {
+  total_customers: 6000,
+  churn_rate: 20.0,
+  high_risk_customers: 1799,
+  critical_customers: 600,
+  revenue_at_risk: 128761,
+  by_contract: {"Month-to-month": 28.1, "One year": 13.1, "Two year": 7.1},
+  by_tenure: {"0-6 months": 31.6, "7-12 months": 25.8, "13-24 months": 20.5, "25-48 months": 11.1, "49+ months": 2.8},
+  by_charges: {"Under $35": 15.1, "$35-65": 18.6, "$65-90": 21.0, "$90+": 22.3},
+  risk_dist: {"Critical": 600, "High": 1199, "Medium": 1801, "Low": 2400},
+  top10: [
+    {customer_id:"CUST-00776", churn_probability:0.9596, risk_tier:"Critical", contract_type:"Month-to-month", tenure_months:1, monthly_charges:78.5, top_risk_factors:"Tenure; Fiber Internet Without Tech Support; Senior Citizen"},
+    {customer_id:"CUST-04217", churn_probability:0.9565, risk_tier:"Critical", contract_type:"Month-to-month", tenure_months:2, monthly_charges:99.98, top_risk_factors:"Tenure; Number of Complaints; Senior Citizen"},
+    {customer_id:"CUST-02318", churn_probability:0.9561, risk_tier:"Critical", contract_type:"Month-to-month", tenure_months:4, monthly_charges:110.9, top_risk_factors:"Tenure; Fiber Internet Without Tech Support; Monthly Charges"},
+    {customer_id:"CUST-05518", churn_probability:0.9468, risk_tier:"Critical", contract_type:"Month-to-month", tenure_months:2, monthly_charges:96.3, top_risk_factors:"Tenure; Fiber Internet Without Tech Support; Pays by Electronic Check"},
+    {customer_id:"CUST-00790", churn_probability:0.9422, risk_tier:"Critical", contract_type:"Month-to-month", tenure_months:4, monthly_charges:96.55, top_risk_factors:"Tenure; Fiber Internet Without Tech Support; Senior Citizen"},
+    {customer_id:"CUST-05347", churn_probability:0.9414, risk_tier:"Critical", contract_type:"Month-to-month", tenure_months:3, monthly_charges:111.04, top_risk_factors:"Tenure; Fiber Internet Without Tech Support; Monthly Charges"},
+    {customer_id:"CUST-04567", churn_probability:0.9407, risk_tier:"Critical", contract_type:"Month-to-month", tenure_months:1, monthly_charges:90.37, top_risk_factors:"Tenure; Number of Complaints; Fiber Internet Without Tech Support"},
+    {customer_id:"CUST-04458", churn_probability:0.9386, risk_tier:"Critical", contract_type:"Month-to-month", tenure_months:5, monthly_charges:69.13, top_risk_factors:"Tenure; Number of Complaints; Fiber Internet Without Tech Support"},
+    {customer_id:"CUST-01924", churn_probability:0.9345, risk_tier:"Critical", contract_type:"Month-to-month", tenure_months:1, monthly_charges:88.36, top_risk_factors:"Tenure; Fiber Internet Without Tech Support; Senior Citizen"},
+    {customer_id:"CUST-02450", churn_probability:0.9302, risk_tier:"Critical", contract_type:"Month-to-month", tenure_months:3, monthly_charges:67.82, top_risk_factors:"Tenure; Number of Complaints; Fiber Internet Without Tech Support"}
+  ]
+};
+
+document.getElementById('kpi-total').textContent = DATA.total_customers.toLocaleString();
+document.getElementById('kpi-churn').textContent = DATA.churn_rate.toFixed(1) + '%';
+document.getElementById('kpi-highrisk').textContent = DATA.high_risk_customers.toLocaleString();
+document.getElementById('kpi-revenue').textContent = '$' + DATA.revenue_at_risk.toLocaleString();
+
+Chart.defaults.color = '#8F9BB8';
+Chart.defaults.font.family = "Inter, system-ui, sans-serif";
+Chart.defaults.font.size = 11;
+
+function barChart(ctx, labels, values, color){
+  return new Chart(ctx, {
+    type: 'bar',
+    data: { labels, datasets: [{ data: values, backgroundColor: color, borderRadius: 5, maxBarThickness: 42 }] },
+    options: {
+      plugins: { legend: { display:false }, tooltip:{ callbacks:{ label: c => c.parsed.y + '% churn' } } },
+      scales: {
+        y: { beginAtZero:true, ticks:{ callback:v=>v+'%' }, grid:{ color:'#17203A' } },
+        x: { grid:{ display:false } }
+      }
+    }
+  });
+}
+
+barChart(document.getElementById('chartContract'), Object.keys(DATA.by_contract), Object.values(DATA.by_contract), '#5B8DEF');
+barChart(document.getElementById('chartTenure'), Object.keys(DATA.by_tenure), Object.values(DATA.by_tenure), '#F5A623');
+barChart(document.getElementById('chartCharges'), Object.keys(DATA.by_charges), Object.values(DATA.by_charges), '#F0435A');
+
+new Chart(document.getElementById('chartRisk'), {
+  type: 'doughnut',
+  data: {
+    labels: Object.keys(DATA.risk_dist),
+    datasets: [{
+      data: Object.values(DATA.risk_dist),
+      backgroundColor: ['#F0435A','#F5A623','#F7D154','#34D399'],
+      borderColor: '#111A2E', borderWidth: 3
+    }]
+  },
+  options: { plugins:{ legend:{ position:'bottom', labels:{ boxWidth:10, padding:14 } } }, cutout:'62%' }
+});
+
+const tbody = document.getElementById('topTable');
+DATA.top10.forEach(c => {
+  const pct = (c.churn_probability*100).toFixed(0);
+  const row = document.createElement('tr');
+  row.innerHTML = `
+    <td>${c.customer_id}</td>
+    <td>${pct}%<span class="prob-bar"><span class="prob-fill" style="width:${pct}%"></span></span></td>
+    <td><span class="tag ${c.risk_tier}">${c.risk_tier}</span></td>
+    <td>${c.contract_type}</td>
+    <td>${c.tenure_months} mo</td>
+    <td class="reasons">${c.top_risk_factors}</td>
+  `;
+  tbody.appendChild(row);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+feature,importance
+tenure_months,0.15950881899106809
+total_charges,0.13426066556164473
+tenure_bucket_ord,0.10642623007224956
+contract_type_Two year,0.09092588848153946
+monthly_charges,0.061899920155375966
+avg_monthly_spend,0.06037724437565997
+spend_change_ratio,0.04690399927302584
+contract_type_One year,0.04678414799126429
+avg_resolution_days,0.03481507404610185
+is_new_customer,0.03125354023621896
+high_risk_payment,0.022115748891801783
+payment_method_Electronic check,0.02101396901892101
+has_fiber_no_support,0.020071583741482733
+tech_support_Yes,0.01698344178187665
+num_addon_services,0.01567702943729347
+complaint_ratio,0.012116118245474906
+num_support_tickets,0.010520612250922273
+partner,0.009595198893014507
+paperless_billing,0.008148538650113502
+internet_service_Fiber optic,0.008078310411920489
+senior_citizen,0.007886053784437727
+num_complaints,0.007407339911345656
+gender,0.006307958141336603
+online_security_Yes,0.0062219341994480416
+dependents,0.006165915324575371
+streaming_tv_Yes,0.005700114353160314
+multiple_lines_Yes,0.005618249694791147
+payment_method_Credit card,0.005041145384231157
+device_protection_Yes,0.004896211312067875
+streaming_movies_Yes,0.004373550266536785
+online_backup_Yes,0.004373185646179265
+payment_method_Mailed check,0.003022170665057164
+phone_service,0.0025653415830651813
+multiple_lines_No phone service,0.0019004174108317976
+online_security_No internet service,0.001811411313440969
+tech_support_No internet service,0.0017855292555949748
+internet_service_No,0.001582339682226498
+streaming_movies_No internet service,0.001527617247201534
+online_backup_No internet service,0.0014865694792815063
+device_protection_No internet service,0.0014618497082684269
+streaming_tv_No internet service,0.0013890151299520742

@@ -1,0 +1,51 @@
+customer_id,churn_probability,risk_tier,top_risk_factors,contract_type,tenure_months,monthly_charges,payment_method,internet_service,tech_support,num_complaints
+CUST-00776,0.9596,Critical,Tenure; Fiber Internet Without Tech Support; Senior Citizen,Month-to-month,1,78.5,Electronic check,Fiber optic,No,1
+CUST-04217,0.9565,Critical,Tenure; Number of Complaints; Senior Citizen,Month-to-month,2,99.98,Electronic check,No,No internet service,2
+CUST-02318,0.9561,Critical,Tenure; Fiber Internet Without Tech Support; Monthly Charges,Month-to-month,4,110.9,Electronic check,Fiber optic,No,1
+CUST-05518,0.9468,Critical,Tenure; Fiber Internet Without Tech Support; Pays by Electronic Check,Month-to-month,2,96.3,Electronic check,Fiber optic,No,1
+CUST-00790,0.9422,Critical,Tenure; Fiber Internet Without Tech Support; Senior Citizen,Month-to-month,4,96.55,Electronic check,Fiber optic,No,0
+CUST-05347,0.9414,Critical,Tenure; Fiber Internet Without Tech Support; Monthly Charges,Month-to-month,3,111.04,Electronic check,Fiber optic,No,0
+CUST-04567,0.9407,Critical,Tenure; Number of Complaints; Fiber Internet Without Tech Support,Month-to-month,1,90.37,Bank transfer,Fiber optic,No,2
+CUST-04458,0.9386,Critical,Tenure; Number of Complaints; Fiber Internet Without Tech Support,Month-to-month,5,69.13,Electronic check,Fiber optic,No,2
+CUST-01924,0.9345,Critical,Tenure; Fiber Internet Without Tech Support; Senior Citizen,Month-to-month,1,88.36,Electronic check,Fiber optic,No,0
+CUST-02450,0.9302,Critical,Tenure; Number of Complaints; Fiber Internet Without Tech Support,Month-to-month,3,67.82,Electronic check,Fiber optic,No,2
+CUST-02100,0.9299,Critical,Tenure; Senior Citizen; Pays by Electronic Check,Month-to-month,1,87.13,Electronic check,DSL,No,1
+CUST-02690,0.9282,Critical,Tenure; Fiber Internet Without Tech Support; Senior Citizen,Month-to-month,1,81.83,Electronic check,Fiber optic,No,1
+CUST-00850,0.9271,Critical,Tenure; Monthly Charges; Pays by Electronic Check,Month-to-month,1,106.26,Electronic check,DSL,No,0
+CUST-01184,0.9254,Critical,Tenure; Monthly Charges; Pays by Electronic Check,Month-to-month,2,107.84,Electronic check,DSL,No,1
+CUST-04800,0.9251,Critical,Tenure; Fiber Internet Without Tech Support; Monthly Charges,Month-to-month,1,99.79,Electronic check,Fiber optic,No,0
+CUST-01160,0.9245,Critical,Tenure; Fiber Internet Without Tech Support; Pays by Electronic Check,Month-to-month,1,81.18,Electronic check,Fiber optic,No,1
+CUST-04370,0.9239,Critical,Tenure; Fiber Internet Without Tech Support; Pays by Electronic Check,Month-to-month,4,78.55,Electronic check,Fiber optic,No,1
+CUST-03639,0.9222,Critical,Tenure; Fiber Internet Without Tech Support; Senior Citizen,Month-to-month,5,84.07,Mailed check,Fiber optic,No,0
+CUST-03972,0.9208,Critical,Tenure; Fiber Internet Without Tech Support; Pays by Electronic Check,Month-to-month,1,84.92,Electronic check,Fiber optic,No,1
+CUST-04829,0.9194,Critical,Tenure; Pays by Electronic Check; Pays by Electronic Check,Month-to-month,2,92.99,Electronic check,No,No internet service,1
+CUST-01427,0.9192,Critical,Tenure; Number of Complaints; Fiber Internet Without Tech Support,Month-to-month,2,90.73,Credit card,Fiber optic,No,2
+CUST-02312,0.9182,Critical,Tenure; Fiber Internet Without Tech Support; Senior Citizen,Month-to-month,3,71.62,Mailed check,Fiber optic,No,1
+CUST-03823,0.918,Critical,Tenure; Fiber Internet Without Tech Support; Number of Complaints,Month-to-month,2,89.69,Mailed check,Fiber optic,No,1
+CUST-02224,0.9174,Critical,Tenure; Fiber Internet Without Tech Support; Monthly Charges,Month-to-month,5,101.21,Electronic check,Fiber optic,No,0
+CUST-05722,0.9156,Critical,Number of Complaints; Fiber Internet Without Tech Support; Tenure,Month-to-month,11,86.15,Electronic check,Fiber optic,No,2
+CUST-03306,0.9156,Critical,Tenure; Number of Complaints; Fiber Internet Without Tech Support,Month-to-month,1,59.36,Mailed check,Fiber optic,No,2
+CUST-01068,0.9154,Critical,Tenure; Fiber Internet Without Tech Support; Senior Citizen,Month-to-month,2,68.93,Electronic check,Fiber optic,No,0
+CUST-03783,0.9146,Critical,Tenure; Number of Complaints; Senior Citizen,Month-to-month,1,77.57,Electronic check,No,No internet service,2
+CUST-01964,0.9137,Critical,Tenure; Fiber Internet Without Tech Support; Pays by Electronic Check,Month-to-month,4,72.87,Electronic check,Fiber optic,No,1
+CUST-01084,0.9136,Critical,Tenure; Fiber Internet Without Tech Support; Pays by Electronic Check,Month-to-month,1,54.24,Electronic check,Fiber optic,No,1
+CUST-03158,0.9136,Critical,Fiber Internet Without Tech Support; Tenure; Senior Citizen,Month-to-month,9,86.08,Electronic check,Fiber optic,No,1
+CUST-05732,0.9135,Critical,Tenure; Fiber Internet Without Tech Support; Senior Citizen,Month-to-month,8,84.4,Electronic check,Fiber optic,No,0
+CUST-02933,0.9118,Critical,Tenure; Fiber Internet Without Tech Support; Pays by Electronic Check,Month-to-month,8,71.08,Electronic check,Fiber optic,No,1
+CUST-02136,0.911,Critical,Tenure; Fiber Internet Without Tech Support; Pays by Electronic Check,Month-to-month,8,68.77,Electronic check,Fiber optic,No,1
+CUST-01829,0.9099,Critical,Number of Complaints; Fiber Internet Without Tech Support; Tenure,Month-to-month,9,60.4,Electronic check,Fiber optic,No,2
+CUST-01410,0.9093,Critical,Tenure; Monthly Charges; Senior Citizen,Month-to-month,11,106.19,Electronic check,No,No internet service,0
+CUST-04572,0.9087,Critical,Number of Complaints; Tenure; Senior Citizen,Month-to-month,12,96.57,Electronic check,DSL,No,2
+CUST-01078,0.9078,Critical,Tenure; Monthly Charges; Pays by Electronic Check,Month-to-month,1,113.78,Electronic check,No,No internet service,0
+CUST-03420,0.9073,Critical,Tenure; Fiber Internet Without Tech Support; Senior Citizen,Month-to-month,1,63.08,Electronic check,Fiber optic,No,0
+CUST-05751,0.9069,Critical,Tenure; Number of Complaints; Fiber Internet Without Tech Support,Month-to-month,5,59.28,Electronic check,Fiber optic,No,2
+CUST-03211,0.9063,Critical,Tenure; Fiber Internet Without Tech Support; Pays by Electronic Check,Month-to-month,2,75.73,Electronic check,Fiber optic,No,0
+CUST-02492,0.9052,Critical,Tenure; Fiber Internet Without Tech Support; Pays by Electronic Check,Month-to-month,6,94.23,Electronic check,Fiber optic,No,0
+CUST-05990,0.9051,Critical,Tenure; Fiber Internet Without Tech Support; Pays by Electronic Check,Month-to-month,4,78.11,Electronic check,Fiber optic,No,0
+CUST-04725,0.9035,Critical,Tenure; Senior Citizen; Pays by Electronic Check,Month-to-month,8,85.4,Electronic check,No,No internet service,1
+CUST-03651,0.9028,Critical,Tenure; Number of Complaints; Fiber Internet Without Tech Support,Month-to-month,2,42.11,Electronic check,Fiber optic,No,2
+CUST-02528,0.9024,Critical,Tenure; Monthly Charges; Pays by Electronic Check,Month-to-month,9,106.46,Electronic check,No,No internet service,1
+CUST-03813,0.9018,Critical,Tenure; Fiber Internet Without Tech Support; Senior Citizen,Month-to-month,5,79.88,Mailed check,Fiber optic,No,0
+CUST-04391,0.9016,Critical,Number of Complaints; Tenure; Fiber Internet Without Tech Support,Month-to-month,8,71.95,Electronic check,Fiber optic,No,2
+CUST-01198,0.9011,Critical,Tenure; Monthly Charges; Pays by Electronic Check,Month-to-month,1,97.34,Electronic check,DSL,No,0
+CUST-05460,0.9007,Critical,Tenure; Fiber Internet Without Tech Support; Pays by Electronic Check,Month-to-month,4,75.55,Electronic check,Fiber optic,No,0

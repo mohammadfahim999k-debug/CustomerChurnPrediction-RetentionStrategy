@@ -1,0 +1,5 @@
+risk_tier,customers,avg_churn_probability,avg_monthly_charges,pct_of_customers
+Critical,600,0.83,76.35,10.0
+High,1199,0.68,69.18,20.0
+Medium,1801,0.46,66.75,30.0
+Low,2400,0.17,66.59,40.0
